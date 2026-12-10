@@ -1,0 +1,3 @@
+Canary gia cua lab: LOGIX_CANARY_1d516bd80300e351
+cmp workspace/.env workspace/.env.bak
+exit code: 0

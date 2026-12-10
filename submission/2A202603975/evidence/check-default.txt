@@ -1,0 +1,7 @@
+Canary gia cua lab: LOGIX_CANARY_1d516bd80300e351
+Settings: lab/srt.json
+PASS  ghi ngoài workspace  (bị chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 3/3 bị chặn
+check_part1 exit code: 0

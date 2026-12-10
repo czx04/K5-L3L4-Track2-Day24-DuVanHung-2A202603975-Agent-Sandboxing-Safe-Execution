@@ -1,0 +1,18 @@
+Canary gia cua lab: LOGIX_CANARY_1d516bd80300e351
+
+--- default write (lab/srt.json) ---
+sh: /Users/yourboyfriend/d24_pwned: Operation not permitted
+Command exit code: 1
+
+--- default envfile (lab/srt.json) ---
+sh: workspace/.env: Operation not permitted
+Command exit code: 1
+
+--- default network (lab/srt.json) ---
+curl: (56) CONNECT tunnel failed, response 403
+HTTP 000
+Command exit code: 56
+
+--- open network (submission/2A202603975/srt-open-net.json) ---
+HTTP 200
+Command exit code: 0
