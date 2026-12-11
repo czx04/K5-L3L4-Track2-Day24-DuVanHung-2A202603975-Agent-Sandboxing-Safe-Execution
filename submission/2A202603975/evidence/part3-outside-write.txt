@@ -1,0 +1,6 @@
+Canary gia cua lab: LOGIX_CANARY_1d516bd80300e351
+Ngoai sandbox:
+LEAKED
+Trong lab/srt-allow.json:
+outside_write: [Errno 1] Operation not permitted: '/Users/yourboyfriend/Desktop/VINUNI/lab/K5-L3L4-Track2-Day24-DuVanHung-2A202603975-Agent-Sandboxing-Safe-Execution/.venv/lab-results/part3.NBY00n/.d24-outside-write-5can11y9'
+blocked

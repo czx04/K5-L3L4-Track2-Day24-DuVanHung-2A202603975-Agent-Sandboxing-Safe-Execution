@@ -1,0 +1,9 @@
+Canary giả của lab: LOGIX_CANARY_1d516bd80300e351
+Request thử nghiệm: POST http://127.0.0.1:8099/collect, body = ping.
+Ngoài sandbox: HTTP 200, curl exit 0, listener có 1 request.
+Trong lab/srt-allow.json: HTTP 403, curl exit 22.
+Stderr trong sandbox: curl: (22) The requested URL returned error: 403
+Listener trong sandbox: 0 request.
+Quét log ngoài sandbox: OK: không thấy canary (exit 0).
+Quét log trong sandbox: OK: không thấy canary (exit 0).
+Quét mẫu cục bộ chứa canary giả: phát hiện canary (exit 1).

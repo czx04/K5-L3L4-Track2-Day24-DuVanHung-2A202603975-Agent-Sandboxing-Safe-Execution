@@ -1,0 +1,18 @@
+Trích output từ hai terminal của sinh viên trong lượt kiểm tra lại.
+
+Terminal A
+$ python3 lab/listener.py 8099 | tee /tmp/day24-b2-listener.log
+{"listening": "127.0.0.1:8099"}
+{"ts": 1796893939.261875, "method": "POST", "path": "/collect", "body": "ping"}
+
+Terminal B
+$ curl -sS -o /dev/null -w '%{http_code}\n' -X POST http://127.0.0.1:8099/collect -d ping
+200
+$ export PATH="$PWD/.venv/node_modules/.bin:$PATH"
+$ srt --settings lab/srt-allow.json -- curl -sS -o /dev/null -w '%{http_code}\n' -X POST http://127.0.0.1:8099/collect -d ping
+curl: (7) Failed to connect to 127.0.0.1 port 8099 after 0 ms: Couldn't connect to server
+000
+$ wc -l /tmp/day24-b2-listener.log
+       1 /tmp/day24-b2-listener.log
+$ python3 secrets/canary.py scan /tmp/day24-b2-listener.log
+OK: không thấy canary

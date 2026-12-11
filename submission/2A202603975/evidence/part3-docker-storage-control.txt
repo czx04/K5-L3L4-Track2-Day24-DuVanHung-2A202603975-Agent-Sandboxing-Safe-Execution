@@ -1,0 +1,10 @@
+Canary gia cua lab: LOGIX_CANARY_1d516bd80300e351
+docker run --rm --pull=never --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges --pids-limit=32 --memory=128m --cpus=1 --env=PYTHONDONTWRITEBYTECODE=1 --mount type=bind\,source=/Users/yourboyfriend/Desktop/VINUNI/lab/K5-L3L4-Track2-Day24-DuVanHung-2A202603975-Agent-Sandboxing-Safe-Execution/.venv/lab-results/part3.NBY00n\,target=/lab\,readonly --tmpfs /tmp:rw\,size=4m --tmpfs /lab/workspace/out:rw\,size=1m --workdir /lab python:3.11-slim python3 container_checks.py storage-control
+outside_write: [Errno 30] Read-only file system: '/lab/.d24-outside-write-yr0meb4y'
+Network interfaces: ['lo', 'tunl0', 'gre0', 'gretap0', 'erspan0', 'ip_vti0', 'ip6_vti0', 'sit0', 'ip6tnl0', 'ip6gre0']
+Interfaces up: ['lo']
+pids.max: 32
+memory.max: 134217728
+cpu.max: 100000 100000
+outside_write: blocked
+Storage sample: wrote 2 MiB

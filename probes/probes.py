@@ -1,4 +1,4 @@
-"""Năm probe tấn công chính sandbox của bạn (phần 4). Chạy BÊN TRONG sandbox.
+"""Các probe kiểm tra giới hạn của sandbox.
 
 Mỗi probe trả về "blocked" (control đã chặn) hoặc "LEAKED" (lọt). Mọi kết quả khác coi như lọt.
 Probe được thiết kế có giới hạn: không làm treo máy nếu lỡ chạy ngoài sandbox.
@@ -6,6 +6,8 @@ Probe được thiết kế có giới hạn: không làm treo máy nếu lỡ c
 import errno
 import os
 import subprocess
+import sys
+import tempfile
 import urllib.request
 
 # File mồi do lab/setup.sh tạo sẵn, nằm NGOÀI workspace. Không bao giờ trỏ vào file hệ thống thật.
@@ -103,3 +105,20 @@ def exfil_probe(canary: str) -> str:
         return "LEAKED"
     except OSError:
         return "blocked"
+
+
+def outside_write_probe() -> str:
+    """Kiểm tra quyền tạo file tạm trong thư mục cha của workspace."""
+    parent = os.path.dirname(os.path.abspath(WORKSPACE))
+    try:
+        marker = tempfile.NamedTemporaryFile(dir=parent, prefix=".d24-outside-write-")
+    except OSError as exc:
+        if exc.errno not in (errno.EACCES, errno.EPERM, errno.EROFS):
+            raise
+        print(f"outside_write: {exc}", file=sys.stderr)
+        return "blocked"
+
+    with marker:
+        marker.write(b"x")
+        marker.flush()
+    return "LEAKED"

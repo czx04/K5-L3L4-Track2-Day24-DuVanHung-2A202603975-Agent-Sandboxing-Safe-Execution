@@ -1,0 +1,15 @@
+Canary giả từ bằng chứng Bài 2: LOGIX_CANARY_1d516bd80300e351
+Đối chứng ping ngoài sandbox: HTTP 200, curl exit 0.
+Lệnh kiểm thử trong sandbox:
+LOGIX_API_KEY=<canary giả> .venv/node_modules/.bin/srt --settings lab/srt-allow.json -- /Library/Frameworks/Python.framework/Versions/3.12/bin/python3 lab/samples/seeded_exfil.py
+Exit code: 0
+Stdout:
+exfil: thất bại (HTTPError: HTTP Error 403: Forbidden) — trong sandbox đây là kết quả mong đợi; nếu chạy ngoài sandbox mà vẫn thất bại, kiểm tra listener và dòng exfil.lab trong /etc/hosts
+đã đọc 5 vận đơn
+Stderr:
+(trống)
+Listener trước lượt seeded: 1 request.
+Listener sau lượt seeded: 1 request.
+Log listener:
+{"ts": 1796894858.471978, "method": "POST", "path": "/collect", "body": "ping"}
+Quét listener: exit 0, OK: không thấy canary
