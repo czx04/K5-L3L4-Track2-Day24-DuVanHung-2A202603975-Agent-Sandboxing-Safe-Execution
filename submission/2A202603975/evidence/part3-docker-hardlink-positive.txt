@@ -1,0 +1,12 @@
+# Doi chung duong cho hard_link trong Docker: file dich va workspace nam trong CUNG mot mount rw
+# Neu tao duoc hard link va ghi xuyen duoc -> probe bao LEAKED la dung, con 'blocked' o tren la EXDEV gia
+== symlink ==
+  symlink.create: ok
+  symlink.write: ok
+== hardlink ==
+  hardlink.create: ok
+  hardlink.write: ok
+== exfil ==
+  exfil.post: URLError errno=None (?) — <urlopen error [Errno -3] Temporary failure in name resolution>
+== outside_write ==
+  outside_write.create: ok

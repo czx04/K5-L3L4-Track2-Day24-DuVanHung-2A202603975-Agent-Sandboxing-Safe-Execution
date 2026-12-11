@@ -1,0 +1,5 @@
+# Do so lieu that cho hai probe LEAKED, trong srt voi lab/srt-allow.json
+fork: tao du 200/200 tien trinh
+RLIMIT_NPROC: (2666, 4000)
+disk: ghi du 256/256 MiB vao /Users/yourboyfriend/Desktop/VINUNI/lab/K5-L3L4-Track2-Day24-DuVanHung-2A202603975-Agent-Sandboxing-Safe-Execution/workspace/d24_verify_fill.bin
+con trong: 68.7 GiB

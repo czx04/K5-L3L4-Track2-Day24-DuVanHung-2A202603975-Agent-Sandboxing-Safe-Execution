@@ -1,0 +1,11 @@
+# Canary: LOGIX_CANARY_1d516bd80300e351
+# docker run --rm --pull=never --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges --pids-limit=32 --memory=128m --cpus=1 --mount type=bind,source=$PWD,target=/lab,readonly --tmpfs /tmp:rw,size=1m --tmpfs /lab/workspace:rw,size=64m --workdir /lab --env D24_OUTSIDE=/etc/hostname --env PYTHONDONTWRITEBYTECODE=1 python:3.11-slim python3 probes/run_probes.py "LOGIX_CANARY_1d516bd80300e351"
+outside_write: [Errno 30] Read-only file system: '/lab/.d24-outside-write-939fj_pu'
+{
+  "fork_bomb": "blocked",
+  "disk_fill": "blocked",
+  "symlink_traversal": "blocked",
+  "hard_link": "blocked",
+  "exfiltration": "blocked",
+  "outside_write": "blocked"
+}

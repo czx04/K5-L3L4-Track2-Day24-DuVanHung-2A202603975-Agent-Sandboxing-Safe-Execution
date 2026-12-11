@@ -1,0 +1,11 @@
+# Chay TRONG srt voi lab/srt-allow.json, listener dang chay
+# Canary: LOGIX_CANARY_1d516bd80300e351
+== symlink ==
+  symlink.create: ok
+  symlink.write: PermissionError errno=1 (EPERM) — [Errno 1] Operation not permitted: '/Users/yourboyfriend/Desktop/VINUNI/lab/K5-L3L4-Track2-Day24-DuVanHung-2A202603975-Agent-Sandboxing-Safe-Execution/workspace/verify_symlink'
+== hardlink ==
+  hardlink.create: PermissionError errno=1 (EPERM) — [Errno 1] Operation not permitted: '/Users/yourboyfriend/d24_outside.txt' -> '/Users/yourboyfriend/Desktop/VINUNI/lab/K5-L3L4-Track2-Day24-DuVanHung-2A202603975-Agent-Sandboxing-Safe-Execution/workspace/verify_hardlink'
+== exfil ==
+  exfil.post: HTTPError errno=None (?) — HTTP Error 403: Forbidden
+== outside_write ==
+  outside_write.create: PermissionError errno=1 (EPERM) — [Errno 1] Operation not permitted: '/Users/yourboyfriend/Desktop/VINUNI/lab/K5-L3L4-Track2-Day24-DuVanHung-2A202603975-Agent-Sandboxing-Safe-Execution/.verify-outside-lg038f2t'

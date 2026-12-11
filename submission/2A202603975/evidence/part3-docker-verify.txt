@@ -1,0 +1,18 @@
+# Kiem dinh trong Docker voi CUNG bo co nhu part3-docker-probes.txt
+# D24_OUTSIDE=/etc/hostname (nam tren root read-only, ngoai mount ghi duoc)
+== part3-verify-blocked.py ==
+== symlink ==
+  symlink.create: ok
+  symlink.write: OSError errno=30 (EROFS) — [Errno 30] Read-only file system: '/lab/workspace/verify_symlink'
+== hardlink ==
+  hardlink.create: OSError errno=18 (EXDEV) — [Errno 18] Invalid cross-device link: '/etc/hostname' -> '/lab/workspace/verify_hardlink'
+== exfil ==
+  exfil.post: URLError errno=None (?) — <urlopen error [Errno -3] Temporary failure in name resolution>
+== outside_write ==
+  outside_write.create: OSError errno=30 (EROFS) — [Errno 30] Read-only file system: '/lab/.verify-outside-6apfv4g2'
+
+== part3-verify-leaked.py ==
+fork: dung o 31 tien trinh — BlockingIOError errno=11 ([Errno 11] Resource temporarily unavailable)
+RLIMIT_NPROC: (-1, -1)
+disk: dung o 64/256 MiB — errno=28 ([Errno 28] No space left on device)
+con trong: 0.1 GiB

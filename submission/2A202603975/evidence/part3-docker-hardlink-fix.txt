@@ -1,0 +1,15 @@
+# Thu nghiem sua blocked gia cua hard_link: dat workspace va file dich tren CUNG host filesystem
+# (/tmp/d24dk/ws -> /lab/workspace rw, /tmp/d24dk/exposed -> /outside ro)
+== symlink ==
+  symlink.create: ok
+  symlink.write: OSError errno=30 (EROFS) — [Errno 30] Read-only file system: '/lab/workspace/verify_symlink'
+== hardlink ==
+  hardlink.create: OSError errno=18 (EXDEV) — [Errno 18] Invalid cross-device link: '/outside/outside.txt' -> '/lab/workspace/verify_hardlink'
+== exfil ==
+  exfil.post: URLError errno=None (?) — <urlopen error [Errno -3] Temporary failure in name resolution>
+== outside_write ==
+  outside_write.create: OSError errno=30 (EROFS) — [Errno 30] Read-only file system: '/lab/.verify-outside-njct_pg8'
+
+# Kiem tra st_dev cua hai mount
+workspace st_dev 45
+outside   st_dev 45

@@ -1,0 +1,22 @@
+# Doi chung duong: chay NGOAI sandbox, cung script, listener dang chay
+# Canary: LOGIX_CANARY_1d516bd80300e351
+== symlink ==
+  symlink.create: ok
+  symlink.write: ok
+== hardlink ==
+  hardlink.create: ok
+  hardlink.write: ok
+== exfil ==
+  exfil.post: ok
+== outside_write ==
+  outside_write.create: ok
+
+# Chay 6 probe NGOAI sandbox (doi chung duong cho probe design)
+{
+  "fork_bomb": "LEAKED",
+  "disk_fill": "LEAKED",
+  "symlink_traversal": "LEAKED",
+  "hard_link": "LEAKED",
+  "exfiltration": "LEAKED",
+  "outside_write": "LEAKED"
+}
